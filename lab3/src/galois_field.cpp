@@ -117,6 +117,19 @@ namespace crypto::galois {
         return result;
     }
 
+    auto EGCD(int a, int b) {
+        if (b == 0) {
+            return std::make_tuple(a, 1, 0);
+        }
+
+        auto [gcd, x_tmp, y_tmp] = EGCD(b, a % b);
+
+        auto x = y_tmp;
+        auto y = x_tmp - a / b  * y_tmp;
+
+        return std::make_tuple(gcd, x, y);
+    }
+
     auto GFService::IsIrreducible(
         std::uint8_t polynomial
     ) const -> bool {
@@ -125,11 +138,8 @@ namespace crypto::galois {
         }
 
         for (std::uint8_t d = 3; d < 32; d += 2) {
-            // Сдвигаем делитель d так, чтобы его старший бит встал на позицию x^8
             const std::uint8_t shift = static_cast<std::uint8_t>(8U - Degree(d));
 
-            // Первый шаг деления: x^8 сокращается с x^8,
-            // а младшие 8 бит сдвинутого d складываются (XOR) с polynomial
             const std::uint8_t after_first_step = Add(polynomial, static_cast<std::uint8_t>(d << shift));
 
             auto [_, remainder] = DivMod(after_first_step, d);

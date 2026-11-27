@@ -153,7 +153,6 @@ namespace crypto::symmetric {
             std::span<std::uint8_t> output_block
         ) const -> void;
 
-        // In-place operations require the round key to use separate storage.
         virtual auto ApplyRound(
             RijndaelState &state,
             std::span<const std::uint8_t> round_key
