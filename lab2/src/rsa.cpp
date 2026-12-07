@@ -1,11 +1,10 @@
-#include <lab2/primality_test.h>
 #include <lab2/rsa.h>
 
 
 namespace crypto::rsa {
 
     RSAService::KeyGenerator::KeyGenerator(
-        PrimalityTestType test_type,
+        primality::PrimalityTestType test_type,
         double min_probability,
         std::size_t bit_length
     ) : test_type_(test_type),
@@ -13,25 +12,7 @@ namespace crypto::rsa {
         bit_length_(bit_length) {}
 
     auto RSAService::KeyGenerator::GenerateKeyPair() const -> KeyPair {
-        std::unique_ptr<primality::IPrimalityTest> primality_test;
-
-        switch (test_type_) {
-            case PrimalityTestType::Fermat: {
-                primality_test = std::make_unique<primality::FermatTest>();
-
-                break;
-            }
-            case PrimalityTestType::SolovayStrassen: {
-                primality_test = std::make_unique<primality::SolovayStrassenTest>();
-
-                break;
-            }
-            case PrimalityTestType::MillerRabin: {
-                primality_test = std::make_unique<primality::MillerRabinTest>();
-
-                break;
-            }
-        }
+        const auto primality_test = primality::PrimalityTestFactory::CreatePrimalityTest(test_type_);
 
         BigInt p = 0;
         bool p_is_ok = false;
@@ -97,7 +78,7 @@ namespace crypto::rsa {
     }
 
     RSAService::RSAService(
-        PrimalityTestType test_type,
+        primality::PrimalityTestType test_type,
         double min_probability,
         std::size_t bit_length
     ) : key_generator_(test_type, min_probability, bit_length) {}

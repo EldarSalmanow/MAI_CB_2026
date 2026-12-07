@@ -8,6 +8,7 @@
 
 using namespace crypto;
 using namespace crypto::math;
+using namespace crypto::primality;
 using namespace crypto::rsa;
 using namespace crypto::attacks;
 
@@ -17,7 +18,7 @@ protected:
     // Длина битов для генерации (достаточная для работы атаки и быстрая для тестов)
     std::size_t bit_length = 256;
     double min_probability = 0.999;
-    RSAService::PrimalityTestType test_type = RSAService::PrimalityTestType::MillerRabin;
+    PrimalityTestType test_type = PrimalityTestType::MillerRabin;
 
     WienerAttackService attack_service;
 };

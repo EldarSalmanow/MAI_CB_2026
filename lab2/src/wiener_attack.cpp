@@ -1,4 +1,3 @@
-#include <lab2/primality_test.h>
 #include <lab2/wiener_attack.h>
 
 
@@ -61,7 +60,7 @@ namespace crypto::attacks {
     }
 
     VulnerableKeyPairGenerator::VulnerableKeyPairGenerator(
-        rsa::RSAService::PrimalityTestType test_type,
+        primality::PrimalityTestType test_type,
         double min_probability,
         std::size_t bit_length
     ) : test_type_(test_type),
@@ -69,25 +68,7 @@ namespace crypto::attacks {
         bit_length_(bit_length) {}
 
     auto VulnerableKeyPairGenerator::GenerateKeyPair() const -> rsa::KeyPair {
-        std::unique_ptr<primality::IPrimalityTest> primality_test;
-
-        switch (test_type_) {
-            case rsa::RSAService::PrimalityTestType::Fermat: {
-                primality_test = std::make_unique<primality::FermatTest>();
-
-                break;
-            }
-            case rsa::RSAService::PrimalityTestType::SolovayStrassen: {
-                primality_test = std::make_unique<primality::SolovayStrassenTest>();
-
-                break;
-            }
-            case rsa::RSAService::PrimalityTestType::MillerRabin: {
-                primality_test = std::make_unique<primality::MillerRabinTest>();
-
-                break;
-            }
-        }
+        const auto primality_test = primality::PrimalityTestFactory::CreatePrimalityTest(test_type_);
 
         BigInt p = 0;
         bool p_is_ok = false;
