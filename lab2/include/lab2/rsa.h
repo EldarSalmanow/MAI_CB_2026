@@ -1,7 +1,7 @@
 #ifndef MAI_CB_2026_RSA_H
 #define MAI_CB_2026_RSA_H
 
-#include <lab2/math.h>
+#include <lab2/primality_test.h>
 
 
 namespace crypto::rsa {
@@ -23,16 +23,10 @@ namespace crypto::rsa {
 
     class RSAService {
     public:
-        enum class PrimalityTestType {
-            Fermat,
-            SolovayStrassen,
-            MillerRabin
-        };
-
         class KeyGenerator {
         public:
             KeyGenerator(
-                PrimalityTestType test_type,
+                primality::PrimalityTestType test_type,
                 double min_probability,
                 std::size_t bit_length
             );
@@ -41,14 +35,14 @@ namespace crypto::rsa {
             auto GenerateKeyPair() const -> KeyPair;
 
         private:
-            PrimalityTestType test_type_;
+            primality::PrimalityTestType test_type_;
             double min_probability_;
             std::size_t bit_length_;
         };
 
     public:
         RSAService(
-            PrimalityTestType test_type,
+            primality::PrimalityTestType test_type,
             double min_probability,
             std::size_t bit_length
         );

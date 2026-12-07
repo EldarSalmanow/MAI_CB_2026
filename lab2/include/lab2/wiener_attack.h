@@ -29,7 +29,7 @@ namespace crypto::attacks {
     class VulnerableKeyPairGenerator {
     public:
         VulnerableKeyPairGenerator(
-            rsa::RSAService::PrimalityTestType test_type,
+            primality::PrimalityTestType test_type,
             double min_probability,
             std::size_t bit_length
         );
@@ -38,7 +38,7 @@ namespace crypto::attacks {
         auto GenerateKeyPair() const -> rsa::KeyPair;
 
     private:
-        rsa::RSAService::PrimalityTestType test_type_;
+        primality::PrimalityTestType test_type_;
         double min_probability_;
         std::size_t bit_length_;
     };

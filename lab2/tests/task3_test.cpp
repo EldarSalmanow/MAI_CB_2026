@@ -6,6 +6,7 @@
 
 using namespace crypto;
 using namespace crypto::math;
+using namespace crypto::primality;
 using namespace crypto::rsa;
 
 // ==============================================================================
@@ -13,7 +14,7 @@ using namespace crypto::rsa;
 // ==============================================================================
 
 class RSAServiceParameterizedTest
-    : public ::testing::TestWithParam<RSAService::PrimalityTestType> {
+    : public ::testing::TestWithParam<PrimalityTestType> {
 protected:
     // Используем небольшую длину битов (например, 128 бит на простое число, N = 256 бит),
     // чтобы юнит-тесты выполнялись быстро, но при этом проверяли всю логику.
@@ -28,7 +29,7 @@ protected:
 // ТЕСТ 1: Полный цикл шифрования и дешифрования
 // ==============================================================================
 TEST_P(RSAServiceParameterizedTest, EndToEndEncryptionDecryption) {
-    RSAService::PrimalityTestType test_type = GetParam();
+    PrimalityTestType test_type = GetParam();
 
     RSAService rsa_service(test_type, min_probability, bit_length);
 
@@ -56,7 +57,7 @@ TEST_P(RSAServiceParameterizedTest, EndToEndEncryptionDecryption) {
 // ТЕСТ 2: Произвольное количество генераций (и уникальность ключей)
 // ==============================================================================
 TEST_P(RSAServiceParameterizedTest, MultipleSequentialKeyGenerations) {
-    RSAService::PrimalityTestType test_type = GetParam();
+    PrimalityTestType test_type = GetParam();
     RSAService rsa_service(test_type, min_probability, bit_length);
 
     auto key_pair_1 = rsa_service.GetKeyGenerator().GenerateKeyPair();
@@ -73,7 +74,7 @@ TEST_P(RSAServiceParameterizedTest, MultipleSequentialKeyGenerations) {
 // ТЕСТ 3: Устойчивость к атаке Винера (Свойства закрытого ключа)
 // ==============================================================================
 TEST_P(RSAServiceParameterizedTest, WienerAttackResistance) {
-    RSAService::PrimalityTestType test_type = GetParam();
+    PrimalityTestType test_type = GetParam();
     RSAService rsa_service(test_type, min_probability, bit_length);
 
     KeyPair key_pair = rsa_service.GetKeyGenerator().GenerateKeyPair();
@@ -95,7 +96,7 @@ TEST_P(RSAServiceParameterizedTest, WienerAttackResistance) {
 // ТЕСТ 4: Краевые значения сообщений (0, 1, N-1)
 // ==============================================================================
 TEST_P(RSAServiceParameterizedTest, EdgeCasesMessages) {
-    RSAService::PrimalityTestType test_type = GetParam();
+    PrimalityTestType test_type = GetParam();
     RSAService rsa_service(test_type, min_probability, bit_length);
 
     KeyPair key_pair = rsa_service.GetKeyGenerator().GenerateKeyPair();
@@ -124,16 +125,16 @@ INSTANTIATE_TEST_SUITE_P(
     RSAAlgorithms,
     RSAServiceParameterizedTest,
     ::testing::Values(
-        RSAService::PrimalityTestType::Fermat,
-        RSAService::PrimalityTestType::SolovayStrassen,
-        RSAService::PrimalityTestType::MillerRabin
+        PrimalityTestType::Fermat,
+        PrimalityTestType::SolovayStrassen,
+        PrimalityTestType::MillerRabin
     ),
     // Опционально: лямбда для красивого вывода имен тестов в консоли вместо чисел
     [](const ::testing::TestParamInfo<RSAServiceParameterizedTest::ParamType>& info) {
         switch (info.param) {
-            case RSAService::PrimalityTestType::Fermat: return "Fermat";
-            case RSAService::PrimalityTestType::SolovayStrassen: return "SolovayStrassen";
-            case RSAService::PrimalityTestType::MillerRabin: return "MillerRabin";
+            case PrimalityTestType::Fermat: return "Fermat";
+            case PrimalityTestType::SolovayStrassen: return "SolovayStrassen";
+            case PrimalityTestType::MillerRabin: return "MillerRabin";
             default: return "Unknown";
         }
     }

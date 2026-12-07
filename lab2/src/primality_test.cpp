@@ -120,4 +120,22 @@ namespace crypto::primality {
         return 0.25;
     }
 
+    auto PrimalityTestFactory::CreatePrimalityTest(
+        PrimalityTestType primality_test_type
+    ) -> std::unique_ptr<IPrimalityTest> {
+        switch (primality_test_type) {
+            case PrimalityTestType::Fermat: {
+                return std::make_unique<FermatTest>();
+            }
+            case PrimalityTestType::SolovayStrassen: {
+                return std::make_unique<SolovayStrassenTest>();
+            }
+            case PrimalityTestType::MillerRabin: {
+                return std::make_unique<MillerRabinTest>();
+            }
+        }
+
+        throw std::runtime_error("[ERROR] Unknown primality test type!");
+    }
+
 }

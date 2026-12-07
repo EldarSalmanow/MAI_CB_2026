@@ -6,6 +6,12 @@
 
 namespace crypto::primality {
 
+    enum class PrimalityTestType {
+        Fermat,
+        SolovayStrassen,
+        MillerRabin
+    };
+
     class IPrimalityTest {
     public:
         virtual ~IPrimalityTest() = default;
@@ -62,6 +68,13 @@ namespace crypto::primality {
         ) const -> bool override;
 
         auto GetSingleIterationErrorProbability() const -> double override;
+    };
+
+    class PrimalityTestFactory {
+    public:
+        static auto CreatePrimalityTest(
+            PrimalityTestType primality_test_type
+        ) -> std::unique_ptr<IPrimalityTest>;
     };
 
 }
