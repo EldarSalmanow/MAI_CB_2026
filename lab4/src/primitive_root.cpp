@@ -76,17 +76,13 @@ namespace crypto::math {
             return 0; // throw exception?
         }
 
-        // phi(n) == n - 1 для простого модуля.
         if (phi_n != n - 1 && !HasPrimitiveRoots(n)) {
             return 0;
         }
 
-        BigInt count = phi_n;
-        for (const auto &p : phi_n_factors) {
-            count -= count / p;
-        }
+        auto phi_phi_n = EulerFunction<detail::EulerFunctionMATImpl>(phi_n);
 
-        return count;
+        return phi_phi_n;
     }
 
     auto PrimitiveRootService::IsPrimitiveRoot(

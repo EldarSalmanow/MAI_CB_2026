@@ -69,4 +69,5 @@ namespace crypto::dh {
     auto DiffieHellmanService::GetParameterGenerator() const -> const ParameterGenerator & {
         return parameter_generator_;
     }
+
 }
